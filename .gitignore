@@ -1,0 +1,32 @@
+# Segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Dados locais
+workspace/*
+!workspace/.gitkeep
+backups/
+*.log
+
+# Editores
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,38 @@
+[project]
+name = "ai-hub"
+version = "0.1.0"
+description = "Plataforma multiagentes de IA executada localmente"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = [".", "backend"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+addopts = "-q --strict-markers"
+
+[tool.coverage.run]
+source = ["agents", "backend/app"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = [".", "backend"]
+extend-exclude = ["frontend", "workspace"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "ASYNC", "SIM", "RUF"]
+# E501: o formatador já cuida; RUF001/2/3: acentuação do português; B008: padrão Depends() do FastAPI.
+ignore = ["E501", "RUF001", "RUF002", "RUF003", "RUF012", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"backend/tests/*" = ["S", "ASYNC", "RUF043"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "$MYPY_CONFIG_FILE_DIR:$MYPY_CONFIG_FILE_DIR/backend"
+explicit_package_bases = true
+packages = ["agents", "app"]
+strict = true
+plugins = ["pydantic.mypy"]

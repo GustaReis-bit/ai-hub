@@ -1,0 +1,14 @@
+# Dependências de produção. Todas gratuitas e de código aberto.
+fastapi==0.168.0
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+sqlalchemy[asyncio]==2.1.10
+psycopg[binary]==3.3.10
+alembic==1.20.1
+httpx==0.29.0
+argon2-cffi==25.1.0
+pyjwt==2.15.1
+python-multipart==0.0.34
+pypdf==7.3.1
+tzdata==2026.6
